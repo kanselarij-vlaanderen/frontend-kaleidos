@@ -23,8 +23,8 @@
               @dateTo={{this.dateTo}}
               @onDateFromChange={{this.setDateFrom}}
               @onDateToChange={{this.setDateTo}}
-              @onDateFromClear={{set this "dateFrom" undefined}}
-              @onDateToClear={{set this "dateTo" undefined}}
+              @onDateFromClear={{fn this.setDateFrom null}}
+              @onDateToClear={{fn this.setDateTo null}}
             />
             {{#if this.mayShowMinisterFilter}}
               <div class="au-c-card au-o-box au-o-box--small">
@@ -193,7 +193,7 @@
             <Auk::Toolbar::Item class="au-u-visible-from@small">
               <WebComponents::AuPageSize
                 @selectedSize={{this.size}}
-                @onChange={{fn (mut this.size)}}
+                @onChange={{this.selectSize}}
               />
             </Auk::Toolbar::Item>
           </Auk::Toolbar::Group>
