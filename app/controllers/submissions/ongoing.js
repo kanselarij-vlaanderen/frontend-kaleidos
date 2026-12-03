@@ -65,16 +65,29 @@ export default class CasesSubmissionsOngoingController extends Controller {
   @action
   setSubmitters(submitters) {
     this.submitters = submitters;
+    this.page = 0;
   }
 
-  setSubmissionFilter = (value) => (this.submissionFilter = value);
+  setSubmissionFilter = (value) => {
+    this.submissionFilter = value;
+    this.page = 0;
+  };
 
-  selectSize = (size) => (this.size = size);
+  selectSize = (size) => {
+    this.size = size;
+    this.page = 0;
+  };
   nextPage = () => (this.page += 1);
   prevPage = () => (this.page -= 1);
 
-  setDateFrom = (date) => (this.dateFrom = formatDate(date));
-  setDateTo = (date) => (this.dateTo = formatDate(date));
+  setDateFrom = (date) => {
+    this.dateFrom = formatDate(date);
+    this.page = 0;
+  };
+  setDateTo = (date) => {
+    this.dateTo = formatDate(date);
+    this.page = 0;
+  };
 
   get mayShowMinisterFilter() {
     return this.currentSession.may('view-all-submissions');
