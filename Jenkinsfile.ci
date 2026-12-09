@@ -38,6 +38,7 @@ pipeline {
           sh "docker compose build"
 
           // Reset the contents of DB an search
+          sh "curl -fsSL -O https://github.com/kanselarij-vlaanderen/app-kaleidos/releases/download/testdata-v1.1.0/testdata.zip"
           sh "unzip -o testdata.zip"
           sh "rm -rf data/*"
           sh "cp -rf testdata/* data"
