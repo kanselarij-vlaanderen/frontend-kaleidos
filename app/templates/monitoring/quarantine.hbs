@@ -1,0 +1,137 @@
+{{page-title (t "quarantine")}}
+<AuBodyContainer>
+  <div class="auk-scroll-wrapper">
+    <div class="auk-scroll-wrapper__body">
+      {{#if @model.length}}
+        <div class="auk-u-m-4">
+          <AuAlert @skin="warning" @icon="alert-triangle" @size="small">
+            <p>{{t "quarantine-warning"}}</p>
+          </AuAlert>
+        </div>
+        <div>
+          <table
+            class="auk-table auk-table--agenda auk-table--hoverable auk-table--sticky-header"
+          >
+            <thead>
+              <tr>
+                <Utils::ThSortable
+                  class="auk-table__col--4 auk-table__header-title"
+                  @currentSorting={{this.sort}}
+                  @field="sample-ref.filename"
+                  @label={{t "quarantine-file-name"}}
+                  @onChange={{fn (mut this.sort)}}
+                />
+                <th class="auk-table__col--1 auk-table__header-title">
+                  {{t "type"}}
+                </th>
+                <Utils::ThSortable
+                  class="auk-table__col--2 auk-table__header-title"
+                  @currentSorting={{this.sort}}
+                  @field="sample-ref.created"
+                  @label={{t "quarantine-uploaded-on"}}
+                  @onChange={{fn (mut this.sort)}}
+                />
+                <Utils::ThSortable
+                  class="auk-table__col--3 auk-table__header-title"
+                  @currentSorting={{this.sort}}
+                  @field="result-name"
+                  @label={{t "quarantine-detected-malware"}}
+                  @onChange={{fn (mut this.sort)}}
+                />
+                <th class="auk-table__col--1 auk-table__header-title"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each @model as |malwareAnalysis|}}
+                {{#let
+                  (await (this.getScannedFile malwareAnalysis))
+                  as |scanned|
+                }}
+                  <tr>
+                    <td>
+                      {{#if scanned}}
+                        {{scanned.file.filename}}
+                      {{else}}
+                        {{t "quarantine-file-deleted"}}
+                      {{/if}}
+                    </td>
+                    <td>
+                      {{#if scanned.isDraftFile}}
+                        {{t "submission"}}
+                      {{else if scanned}}
+                        {{t "document"}}
+                      {{else}}
+                        -
+                      {{/if}}
+                    </td>
+                    <td>
+                      {{#if scanned.file.created}}
+                        {{datetime scanned.file.created}}
+                      {{else}}
+                        -
+                      {{/if}}
+                    </td>
+                    <td>
+                      {{#each malwareAnalysis.malwareNames as |name|}}
+                        {{name}}<br />
+                      {{/each}}
+                    </td>
+                    <td>
+                      {{#if scanned}}
+                        <AuLinkExternal
+                          @icon="download"
+                          @hideText={{true}}
+                          href={{scanned.file.quarantinedOriginalDownloadLink}}
+                          download
+                        >
+                          {{t "quarantine-download-original"}}
+                        </AuLinkExternal>
+                      {{/if}}
+                    </td>
+                  </tr>
+                {{/let}}
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      {{else}}
+        <div class="auk-u-responsive-margin">
+          <Auk::EmptyState
+            @bordered={{true}}
+            @message={{t "quarantine-empty"}}
+          />
+        </div>
+      {{/if}}
+    </div>
+  </div>
+  <div>
+    <hr />
+  </div>
+  <div class="auk-u-mx-4">
+    <Auk::Toolbar>
+      <Auk::Toolbar::Group @position="left">
+        <Auk::Toolbar::Item>
+          <Auk::Pagination
+            @page={{this.page}}
+            @size={{this.size}}
+            @nbOfItems={{@model.length}}
+            @total={{@model.meta.count}}
+            @onNextPage={{this.nextPage}}
+            @onPreviousPage={{this.prevPage}}
+          />
+        </Auk::Toolbar::Item>
+      </Auk::Toolbar::Group>
+      <Auk::Toolbar::Group @position="right">
+        <Auk::Toolbar::Item>
+          {{t "amount-per-page"}}
+        </Auk::Toolbar::Item>
+        <Auk::Toolbar::Item>
+          <WebComponents::AuPageSize
+            @selectedSize={{this.size}}
+            @onChange={{fn (mut this.size)}}
+          />
+        </Auk::Toolbar::Item>
+      </Auk::Toolbar::Group>
+    </Auk::Toolbar>
+  </div>
+</AuBodyContainer>

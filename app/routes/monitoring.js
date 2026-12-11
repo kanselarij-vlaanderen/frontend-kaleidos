@@ -12,7 +12,7 @@ export default class MonitoringRoute extends Route {
     if (isAuthenticated && !this.currentSession.may('view-monitoring')) {
       return this.router.transitionTo('index');
     }
-    if (transition.to.name != 'monitoring.newsletter') {
+    if (!['monitoring.newsletter', 'monitoring.quarantine'].includes(transition.to.name)) {
       this.router.replaceWith('monitoring.data-propagation');
     }
   }

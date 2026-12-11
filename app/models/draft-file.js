@@ -22,6 +22,11 @@ export default class DraftFileModel extends Model {
     return `/draft-files/${this.id}/download`;
   }
 
+  // The original of a quarantined file instead of its placeholder. Admins only.
+  get quarantinedOriginalDownloadLink() {
+    return `/quarantined-files/${this.id}/download`;
+  }
+
   get inlineViewLink() {
     return `${this.namedDownloadLink}&content-disposition=inline`;
   }
