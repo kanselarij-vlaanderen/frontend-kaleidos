@@ -124,6 +124,7 @@ Router.map(function() {
   this.route('monitoring',  function() {
     this.route('data-propagation', { path: '/data-propagatie', });
     this.route('newsletter', { path: '/publicaties', });
+    this.route('quarantine', { path: '/quarantaine', });
   });
 
   this.route('document', { path: '/document/:piece_id', });
